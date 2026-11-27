@@ -464,3 +464,111 @@ nav a:hover {
     font-size: 25px;
   }
 }
+
+/* CIRCUITOS 2026 */
+
+.secao-circuitos {
+  padding: 100px 0;
+  background: #101010;
+  border-top: 1px solid #292929;
+  border-bottom: 1px solid #292929;
+  scroll-margin-top: 76px;
+}
+
+.galeria-circuitos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+}
+
+.card-circuito {
+  overflow: hidden;
+  background: #181818;
+  border: 1px solid #303030;
+  border-radius: 20px;
+  transition: 0.3s;
+}
+
+.card-circuito:hover {
+  border-color: #ff6500;
+  transform: translateY(-4px);
+}
+
+.imagem-circuito {
+  width: 100%;
+  padding: 18px;
+  background: #0b0b0b;
+  display: flex;
+  justify-content: center;
+}
+
+.imagem-circuito a {
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+
+.imagem-circuito img {
+  display: block;
+  width: 100%;
+  max-width: 850px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.imagem-circuito img:hover {
+  opacity: 0.95;
+}
+
+.informacoes-circuito {
+  padding: 25px 30px 30px;
+}
+
+.informacoes-circuito h3 {
+  margin: 0 0 10px;
+  color: #ffffff;
+  font-size: 24px;
+}
+
+.informacoes-circuito p {
+  color: #999999;
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+.botao-circuito {
+  display: inline-block;
+  padding: 13px 20px;
+  background: #ff6500;
+  color: #ffffff;
+  border-radius: 9px;
+  font-weight: 800;
+  transition: 0.2s;
+}
+
+.botao-circuito:hover {
+  background: #e75c00;
+  transform: translateY(-2px);
+}
+
+/* AJUSTES PARA CELULAR */
+
+@media (max-width: 550px) {
+  .secao-circuitos {
+    padding: 70px 0;
+  }
+
+  .imagem-circuito {
+    padding: 8px;
+  }
+
+  .informacoes-circuito {
+    padding: 20px;
+  }
+
+  .informacoes-circuito h3 {
+    font-size: 20px;
+  }
+}

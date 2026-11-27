@@ -1,15 +1,29 @@
+
 import { useEffect, useState } from "react";
 import axios from "axios";
 import "./Home.css";
+
+const API_URL =
+  import.meta.env.VITE_API_URL ||
+  "https://trilhamania-backend.onrender.com";
 
 export default function Home() {
   const [trilhas, setTrilhas] = useState([]);
   const [loading, setLoading] = useState(true);
   const [erro, setErro] = useState(false);
 
+  const circuitos = [
+    {
+      id: 1,
+      imagem: "/images/circuitos-2026.jpeg",
+      titulo: "Calendário Circuito Pernambuco 2026",
+      descricao: "Circuito Pernambuco Off-Road de Trilhas",
+    },
+  ];
+
   useEffect(() => {
     axios
-      .get("http://127.0.0.1:8000/api/trilhas/")
+      .get(`${API_URL}/api/trilhas/`)
       .then((response) => {
         setTrilhas(response.data);
         setLoading(false);
@@ -55,7 +69,7 @@ export default function Home() {
       return imagem;
     }
 
-    return `http://127.0.0.1:8000${imagem}`;
+    return `${API_URL}${imagem}`;
   }
 
   function criarLinkWhatsapp(telefone) {
@@ -90,6 +104,7 @@ export default function Home() {
 
           <nav>
             <a href="#calendario">Calendário</a>
+            <a href="#circuitos-2026">Circuitos 2026</a>
             <a href="#sobre">Sobre</a>
           </nav>
         </div>
@@ -115,26 +130,18 @@ export default function Home() {
             de você.
           </p>
 
-          <a
-            href="#calendario"
-            className="botao-principal"
-          >
+          <a href="#calendario" className="botao-principal">
             Ver próximas trilhas
           </a>
         </div>
       </section>
 
       {/* CALENDÁRIO */}
-      <section
-        className="calendario"
-        id="calendario"
-      >
+      <section className="calendario" id="calendario">
         <div className="container">
           <div className="titulo-secao">
             <p>AGENDA TRILHAMANIA</p>
-
             <h2>Próximas Trilhas</h2>
-
             <span>
               Confira datas, cidades e informações das
               próximas aventuras.
@@ -158,7 +165,6 @@ export default function Home() {
             proximasTrilhas.length === 0 && (
               <div className="mensagem">
                 <h3>Nenhuma trilha programada</h3>
-
                 <p>
                   Novas datas serão divulgadas em breve.
                 </p>
@@ -167,11 +173,7 @@ export default function Home() {
 
           <div className="lista-trilhas">
             {proximasTrilhas.map((trilha) => (
-              <article
-                className="card-trilha"
-                key={trilha.id}
-              >
-                {/* DATA */}
+              <article className="card-trilha" key={trilha.id}>
                 <div className="data-trilha">
                   <span className="mes">
                     {pegarMes(trilha.data)}
@@ -186,7 +188,6 @@ export default function Home() {
                   </span>
                 </div>
 
-                {/* IMAGEM */}
                 <div className="imagem-container">
                   {trilha.imagem ? (
                     <img
@@ -200,11 +201,8 @@ export default function Home() {
                   )}
                 </div>
 
-                {/* INFORMAÇÕES */}
                 <div className="informacoes-trilha">
-                  <span className="badge">
-                    TRILHA
-                  </span>
+                  <span className="badge">TRILHA</span>
 
                   <h3>{trilha.nome}</h3>
 
@@ -242,15 +240,65 @@ export default function Home() {
         </div>
       </section>
 
+      {/* CIRCUITOS 2026 */}
+      <section className="secao-circuitos" id="circuitos-2026">
+        <div className="container">
+          <div className="titulo-secao">
+            <p>CALENDÁRIO ESPECIAL</p>
+
+            <h2>Circuitos 2026</h2>
+
+            <span>
+              Confira os calendários e circuitos do
+              off-road pernambucano.
+            </span>
+          </div>
+
+          <div className="galeria-circuitos">
+            {circuitos.map((circuito) => (
+              <article
+                className="card-circuito"
+                key={circuito.id}
+              >
+                <div className="imagem-circuito">
+                  <a
+                    href={circuito.imagem}
+                    target="_blank"
+                    rel="noreferrer"
+                    title="Abrir imagem em tamanho original"
+                  >
+                    <img
+                      src={circuito.imagem}
+                      alt={circuito.titulo}
+                      loading="lazy"
+                    />
+                  </a>
+                </div>
+
+                <div className="informacoes-circuito">
+                  <h3>{circuito.titulo}</h3>
+
+                  <p>{circuito.descricao}</p>
+
+                  <a
+                    href={circuito.imagem}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="botao-circuito"
+                  >
+                    Ampliar imagem
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* SOBRE */}
-      <section
-        className="sobre"
-        id="sobre"
-      >
+      <section className="sobre" id="sobre">
         <div className="container sobre-conteudo">
-          <p className="sobre-destaque">
-            SOBRE
-          </p>
+          <p className="sobre-destaque">SOBRE</p>
 
           <h2>Trilhamania</h2>
 
@@ -271,7 +319,7 @@ export default function Home() {
 
           <p>
             Instagram: @trilhamania
-            Desenvolvedor: @junior._.me 
+            Desenvolvedor: @junior._.me
           </p>
         </div>
       </footer>
