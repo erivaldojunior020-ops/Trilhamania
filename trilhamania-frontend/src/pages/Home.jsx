@@ -11,15 +11,7 @@ export default function Home() {
   const [trilhas, setTrilhas] = useState([]);
   const [loading, setLoading] = useState(true);
   const [erro, setErro] = useState(false);
-
-  const circuitos = [
-    {
-      id: 1,
-      imagem: "/images/circuitos-2026.jpeg",
-      titulo: "Calendário Circuito Pernambuco 2026",
-      descricao: "Circuito Pernambuco Off-Road de Trilhas",
-    },
-  ];
+  const [circuitos, setCircuitos] = useState([]);
 
   useEffect(() => {
     axios
@@ -34,6 +26,17 @@ export default function Home() {
         setLoading(false);
       });
   }, []);
+
+  useEffect(() => {
+  axios
+    .get(`${API_URL}/api/circuitos/`)
+    .then((response) => {
+      setCircuitos(response.data);
+    })
+    .catch((error) => {
+      console.log("Erro ao buscar circuitos:", error);
+    });
+}, []);
 
   function criarData(data) {
     return new Date(`${data}T00:00:00`);
@@ -254,44 +257,50 @@ export default function Home() {
             </span>
           </div>
 
-          <div className="galeria-circuitos">
-            {circuitos.map((circuito) => (
-              <article
-                className="card-circuito"
-                key={circuito.id}
-              >
-                <div className="imagem-circuito">
-                  <a
-                    href={circuito.imagem}
-                    target="_blank"
-                    rel="noreferrer"
-                    title="Abrir imagem em tamanho original"
-                  >
-                    <img
-                      src={circuito.imagem}
-                      alt={circuito.titulo}
-                      loading="lazy"
-                    />
-                  </a>
-                </div>
+          
+<div className="galeria-circuitos">
+  {circuitos.map((circuito) => (
+    <article
+      className="card-circuito"
+      key={circuito.id}
+    >
+      <div className="imagem-circuito">
+        {circuito.imagem && (
+          <a
+            href={urlImagem(circuito.imagem)}
+            target="_blank"
+            rel="noreferrer"
+            title="Abrir imagem em tamanho original"
+          >
+            <img
+              src={urlImagem(circuito.imagem)}
+              alt={circuito.titulo}
+              loading="lazy"
+            />
+          </a>
+        )}
+      </div>
 
-                <div className="informacoes-circuito">
-                  <h3>{circuito.titulo}</h3>
+      <div className="informacoes-circuito">
+        <h3>{circuito.titulo}</h3>
 
-                  <p>{circuito.descricao}</p>
+        <p>{circuito.descricao}</p>
 
-                  <a
-                    href={circuito.imagem}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="botao-circuito"
-                  >
-                    Ampliar imagem
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
+        {circuito.imagem && (
+          <a
+            href={urlImagem(circuito.imagem)}
+            target="_blank"
+            rel="noreferrer"
+            className="botao-circuito"
+          >
+            Ampliar imagem
+          </a>
+        )}
+      </div>
+    </article>
+  ))}
+</div>
+
         </div>
       </section>
 

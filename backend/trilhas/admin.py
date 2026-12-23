@@ -1,5 +1,6 @@
+
 from django.contrib import admin
-from .models import Trilha
+from .models import Trilha, Circuito
 
 
 @admin.register(Trilha)
@@ -25,4 +26,22 @@ class TrilhaAdmin(admin.ModelAdmin):
 
     ordering = (
         "data",
+    )
+
+
+@admin.register(Circuito)
+class CircuitoAdmin(admin.ModelAdmin):
+
+    list_display = (
+        "titulo",
+        "descricao",
+    )
+
+    search_fields = (
+        "titulo",
+        "descricao",
+    )
+
+    ordering = (
+        "titulo",
     )
