@@ -12,6 +12,7 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const [erro, setErro] = useState(false);
   const [circuitos, setCircuitos] = useState([]);
+  const [sobreExpandido, setSobreExpandido] = useState(false);
 
   useEffect(() => {
     axios
@@ -303,35 +304,102 @@ export default function Home() {
 
         </div>
       </section>
+      
+{/* SOBRE */}
+<section className="sobre" id="sobre">
+  <div className="container sobre-conteudo">
+    <p className="sobre-destaque">SOBRE</p>
 
-      {/* SOBRE */}
-      <section className="sobre" id="sobre">
-        <div className="container sobre-conteudo">
-          <p className="sobre-destaque">SOBRE</p>
+    <h2>Trilhamania</h2>
 
-          <h2>Trilhamania</h2>
+    <p>
+      O ponto de encontro para quem vive a paixão
+      pelas trilhas e aventuras off-road. Acompanhe
+      nossa agenda e não perca a próxima trilha.
+    </p>
 
-          <p>
-            O ponto de encontro para quem vive a paixão
-            pelas trilhas e aventuras off-road. Acompanhe
-            nossa agenda e não perca a próxima trilha.
-          </p>
-        </div>
-      </section>
+    {sobreExpandido && (
+      <div className="sobre-texto-expandido">
+        <h3>Nossa história</h3>
 
-      {/* FOOTER */}
-      <footer className="footer">
-        <div className="container">
-          <strong>
-            TRILHA<span>MANIA</span>
-          </strong>
+        <p>
+         O Trilhamania – Aventura Sobre Rodas é um programa de televisão dedicado ao universo da aventura, do esporte off-road, do motociclismo e das atividades sobre rodas, levando ao público histórias, emoções e experiências de quem tem paixão por explorar novos caminhos.
 
-          <p>
-            Instagram: @trilhamania
-            Desenvolvedor: @junior._.me
-          </p>
-        </div>
-      </footer>
+Criado em 2006, em Pernambuco, o Trilhamania nasceu com a missão de divulgar, incentivar e fortalecer o esporte sobre duas e quatro rodas, valorizando os organizadores de eventos, atletas, aventureiros, patrocinadores e as comunidades por onde passa.
+
+Ao longo de sua trajetória, o programa conquistou espaço na televisão e nas plataformas digitais, ampliando sua atuação para todo o Brasil, com conteúdos inéditos sobre trilhas de motocicletas, motocross, rally, quadriciclos, UTVs, mountain bike, turismo de aventura e grandes eventos esportivos e culturais.
+
+Apresentado pelo jornalista, filmmaker e produtor cultural Elinaldo Bezerra, o Trilhamania conta com uma equipe de colaboradores apaixonados pelo universo off-road, que produzem reportagens diretamente das trilhas, proporcionando ao telespectador uma experiência autêntica e emocionante.
+
+Mais do que um programa de televisão, o Trilhamania é uma plataforma de comunicação e valorização do esporte, contribuindo para o desenvolvimento do turismo, a economia local, a preservação ambiental e a promoção da cultura regional.
+
+Com uma trajetória de quase duas décadas, seguimos conectando pessoas, divulgando destinos e transformando aventuras em grandes histórias.
+
+Trilhamania – Aventura Sobre Rodas.
+
+Aperte o cinto, segure firme no guidão e venha viver essa aventura com a gente! É braap!
+        </p>
+      </div>
+    )}
+
+    <button
+      className="botao-sobre"
+      onClick={() => setSobreExpandido(!sobreExpandido)}
+    >
+      {sobreExpandido ? "Mostrar menos ↑" : "Ler mais ↓"}
+    </button>
+  </div>
+</section>
+
+
+      
+{/* FOOTER */}
+<footer className="footer">
+  <div className="container footer-conteudo">
+
+    <div className="footer-logo">
+      <img
+        src="/images/logo-trilhamania.webp"
+        alt="Trilhamania - Aventura Sobre Rodas"
+      />
+    </div>
+
+    <div className="footer-redes">
+      <a
+        href="https://www.instagram.com/trilhamania/"
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Instagram do Trilhamania"
+        title="Instagram"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5" />
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="18" cy="6" r="1" className="ponto" />
+        </svg>
+      </a>
+
+      <a
+        href="https://www.youtube.com/@trilhamania"
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Canal do Trilhamania no YouTube"
+        title="YouTube"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M22 12s0-4-1-5-4-1-9-1-8 0-9 1-1 5-1 5 0 4 1 5 4 1 9 1 8 0 9-1 1-5 1-5Z" />
+          <path d="m10 9 5 3-5 3z" className="play" />
+        </svg>
+      </a>
+    </div>
+
+  </div>
+
+  <div className="footer-direitos">
+    © {new Date().getFullYear()} Trilhamania. Todos os direitos reservados.
+  </div>
+</footer>
+
     </div>
   );
 }

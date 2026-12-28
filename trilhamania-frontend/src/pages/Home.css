@@ -572,3 +572,156 @@ nav a:hover {
     font-size: 20px;
   }
 }
+
+/* TEXTO EXPANSÍVEL - SOBRE */
+
+.sobre-texto-expandido {
+  margin-top: 30px;
+  padding-top: 25px;
+  border-top: 1px solid #333;
+  animation: aparecerTexto 0.4s ease;
+}
+
+.sobre-texto-expandido h3 {
+  color: #ff7900;
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.sobre-texto-expandido p {
+  color: #bdbdbd;
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+.botao-sobre {
+  margin-top: 25px;
+  padding: 12px 25px;
+  background: transparent;
+  border: 1px solid #ff7900;
+  border-radius: 6px;
+  color: #ff7900;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.botao-sobre:hover {
+  background: #ff7900;
+  color: #111;
+}
+
+@keyframes aparecerTexto {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RODAPÉ */
+.footer {
+  background: #080808;
+  border-top: 1px solid #292929;
+  padding: 35px 0 18px;
+}
+
+.footer-conteudo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.footer-logo img {
+  display: block;
+  width: 280px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.footer-redes {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.footer-redes a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  border: 1px solid #ff7900;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.footer-redes a:hover {
+  background: #ff7900;
+  transform: translateY(-4px);
+}
+
+.footer-redes svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: #ff7900;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: 0.3s;
+}
+
+.footer-redes a:hover svg {
+  stroke: #ffffff;
+}
+
+.footer-redes svg .ponto {
+  fill: #ff7900;
+  stroke: none;
+}
+
+.footer-redes a:hover svg .ponto {
+  fill: #ffffff;
+}
+
+.footer-redes svg .play {
+  fill: #ff7900;
+  stroke: none;
+}
+
+.footer-redes a:hover svg .play {
+  fill: #ffffff;
+}
+
+.footer-direitos {
+  text-align: center;
+  color: #777;
+  font-size: 13px;
+  margin-top: 25px;
+  padding-top: 15px;
+  border-top: 1px solid #222;
+}
+
+@media (max-width: 600px) {
+  .footer-conteudo {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-logo img {
+    width: 240px;
+  }
+
+  .footer-redes {
+    justify-content: center;
+  }
+}
+
