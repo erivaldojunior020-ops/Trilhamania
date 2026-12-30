@@ -138,7 +138,7 @@ function moverTrilhas(direcao) {
           </h1>
 
           <p className="hero-texto">
-            Confira o calendário oficial de trilhas do
+            Confira o calendário oficial de trilhas no
             Trilhamania e encontre a próxima aventura perto
             de você.
           </p>
@@ -276,11 +276,10 @@ function moverTrilhas(direcao) {
           <div className="titulo-secao">
             <p>CALENDÁRIO ESPECIAL</p>
 
-            <h2>Circuitos 2026</h2>
+            <h2>Circuitos de Trilhas</h2>
 
             <span>
-              Confira os calendários e circuitos do
-              off-road pernambucano.
+              Confira os calendários e circuitos de trilhas.
             </span>
           </div>
 
