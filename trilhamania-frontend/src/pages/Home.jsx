@@ -1,5 +1,4 @@
-
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import axios from "axios";
 import "./Home.css";
 
@@ -13,6 +12,16 @@ export default function Home() {
   const [erro, setErro] = useState(false);
   const [circuitos, setCircuitos] = useState([]);
   const [sobreExpandido, setSobreExpandido] = useState(false);
+  const listaTrilhasRef = useRef(null);
+
+function moverTrilhas(direcao) {
+  if (listaTrilhasRef.current) {
+    listaTrilhasRef.current.scrollBy({
+      left: direcao * listaTrilhasRef.current.clientWidth * 0.8,
+      behavior: "smooth",
+    });
+  }
+}
 
   useEffect(() => {
     axios
@@ -143,14 +152,31 @@ export default function Home() {
       {/* CALENDÁRIO */}
       <section className="calendario" id="calendario">
         <div className="container">
-          <div className="titulo-secao">
-            <p>AGENDA TRILHAMANIA</p>
-            <h2>Próximas Trilhas</h2>
-            <span>
-              Confira datas, cidades e informações das
-              próximas aventuras.
-            </span>
-          </div>
+          <div className="cabecalho-calendario">
+  <div className="titulo-secao">
+    <p>AGENDA TRILHAMANIA</p>
+    <h2>Próximas Trilhas</h2>
+    <span>Confira datas, cidades e informações das próximas aventuras.</span>
+  </div>
+
+  <div className="calendario-controles">
+    <button
+      type="button"
+      onClick={() => moverTrilhas(-1)}
+      aria-label="Trilhas anteriores"
+    >
+      ‹
+    </button>
+
+    <button
+      type="button"
+      onClick={() => moverTrilhas(1)}
+      aria-label="Próximas trilhas"
+    >
+      ›
+    </button>
+  </div>
+</div>
 
           {loading && (
             <div className="mensagem">
@@ -175,7 +201,7 @@ export default function Home() {
               </div>
             )}
 
-          <div className="lista-trilhas">
+          <div className="lista-trilhas" ref={listaTrilhasRef}>
             {proximasTrilhas.map((trilha) => (
               <article className="card-trilha" key={trilha.id}>
                 <div className="data-trilha">
